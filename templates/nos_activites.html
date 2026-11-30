@@ -1,153 +1,168 @@
 
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Nos activités | MARCOM TECHNOLOGIE ET CONSULTING{% endblock %}
+{% block title %}MARCOM | Conseil, BPO & Technologies{% endblock %}
 
 {% block content %}
 
+<style>
+*{box-sizing:border-box}
+:root{--red:#ed2638;--black:#08090d;--panel:#14161e;--white:#fff;--gray:#a8aab4}
+body{background:#08090d!important;color:#fff!important;font-family:Arial,sans-serif!important}
+.hero{
+ min-height:650px!important;padding:100px 8%!important;
+ display:flex!important;align-items:center!important;
+ background:radial-gradient(circle at 80% 45%,#65131f 0%,transparent 35%),linear-gradient(120deg,#08090d,#171019)!important;
+ position:relative;overflow:hidden;border-bottom:1px solid #3a2028;
+}
+.hero:after{
+ content:"MARCOM";position:absolute;right:-30px;bottom:-80px;
+ font-size:clamp(100px,20vw,260px);font-weight:900;
+ color:rgba(255,255,255,.035);pointer-events:none;
+}
+.hero-content{max-width:850px;position:relative;z-index:2}
+.subtitle{color:#ff4353!important;letter-spacing:4px;font-size:12px;font-weight:900;margin-bottom:22px}
+.hero h1{font-size:clamp(43px,7vw,82px)!important;line-height:1.06!important;font-weight:900!important;letter-spacing:-3px;margin:20px 0!important;color:#fff!important}
+.hero h1:after{content:"";display:block;width:100px;height:6px;background:#ed2638;margin-top:28px}
+.description{font-size:18px!important;color:#c4c4cc!important;max-width:650px;line-height:1.8}
+.expertises{max-width:1250px!important;margin:auto!important;padding:85px 6%!important}
+.section-heading{margin-bottom:35px}
+.section-heading h2,.contact-section h2{font-size:clamp(28px,4vw,43px)!important;font-weight:900!important;color:white!important;margin:10px 0 15px!important}
+.expertise-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))!important;gap:22px!important}
+.expertise-card{
+ background:linear-gradient(145deg,#1c1e28,#101117)!important;
+ border:1px solid #30313a!important;border-radius:12px!important;
+ padding:30px!important;position:relative;overflow:hidden;
+ transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.expertise-card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#ed2638}
+.expertise-card:after{content:"";position:absolute;right:-45px;top:-45px;width:100px;height:100px;border:1px solid rgba(237,38,56,.15);border-radius:50%}
+.expertise-card:hover{transform:translateY(-10px) perspective(800px) rotateX(2deg);border-color:#ed2638!important;box-shadow:0 20px 45px #ed263825}
+.expertise-card h3{font-size:21px!important;font-weight:800!important;color:#fff!important;margin:0 0 15px!important}
+.expertise-card p,.expertise-card li{color:#b7b8c1!important;font-size:13px!important;line-height:1.8}
+.expertise-card ul{padding-left:18px;margin-top:16px}
+.expertise-card li{margin:7px 0}
+.contact-section{
+ padding:80px 8%!important;
+ background:radial-gradient(ellipse at 90% 50%,#55131e,transparent 55%),#131017!important;
+ border-top:1px solid #41232b;border-bottom:1px solid #41232b;
+}
+.contact-section p{color:#c4c4cc!important;max-width:850px;line-height:1.9}
+.hero-buttons{display:flex!important;flex-wrap:wrap;gap:15px!important;margin-top:25px}
+.btn-primary,.btn-secondary{display:inline-block!important;padding:15px 23px!important;border-radius:5px!important;font-size:13px!important;font-weight:800!important;transition:.3s}
+.btn-primary{background:#ed2638!important;color:white!important}
+.btn-primary:hover{background:#bd1024!important;transform:translateY(-3px)}
+.btn-secondary{border:1px solid #777!important;color:white!important}
+.btn-secondary:hover{border-color:#ed2638!important;color:#ff4353!important}
+.expertise-card strong{color:#fff}
+.main-footer{background:#050609!important;color:white!important}
+@media(max-width:700px){
+ .hero{min-height:520px!important;padding:70px 7%!important}
+ .hero h1{letter-spacing:-1.5px!important}
+ .expertises{padding:55px 6%!important}
+ .expertise-grid{grid-template-columns:1fr!important}
+ .contact-section{padding:55px 7%!important}
+}
+</style>
+
 <section class="hero">
-    <div class="hero-content">
-        <p class="subtitle">MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.</p>
-        <h1>Conseil, BPO et solutions technologiques</h1>
-        <p class="description">
-            Nous aidons les organisations à structurer leurs opérations,
-            fiabiliser leurs informations et renforcer leur pilotage.
-        </p>
-    </div>
+ <div class="hero-content">
+  <p class="subtitle">MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.</p>
+  <h1>Conseil, BPO & solutions technologiques.</h1>
+  <p class="description">Nous aidons les organisations à structurer leurs opérations, fiabiliser leurs informations et renforcer leur pilotage.</p>
+  <div class="hero-buttons">
+   <a class="btn-primary" href="#activites">Découvrir nos expertises</a>
+   <a class="btn-secondary" href="#contact">Parlons de votre projet</a>
+  </div>
+ </div>
 </section>
 
 <section class="expertises" id="activites">
-    <div class="section-heading">
-        <p class="subtitle">NOTRE SAVOIR-FAIRE</p>
-        <h2>Nos domaines d’intervention</h2>
-    </div>
-
-    <div class="expertise-grid">
-        <div class="expertise-card">
-            <h3>BPO & Data Management</h3>
-            <p>Externalisation de certaines opérations de collecte, traitement,
-            structuration et contrôle des données.</p>
-            <ul>
-                <li>Collecte et centralisation des documents.</li>
-                <li>Saisie et mise à jour des bases de données.</li>
-                <li>Contrôle de cohérence et conformité documentaire.</li>
-                <li>Rapprochement des ventes, stocks et opérations.</li>
-                <li>Archivage numérique et traçabilité.</li>
-                <li>Rapports périodiques et tableaux de bord.</li>
-            </ul>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Conseil & Organisation</h3>
-            <p>Diagnostic et amélioration des processus administratifs,
-            commerciaux et opérationnels.</p>
-            <ul>
-                <li>Diagnostic des processus.</li>
-                <li>Cartographie des flux d’informations.</li>
-                <li>Formalisation des procédures.</li>
-                <li>Outils de suivi et mécanismes de contrôle.</li>
-                <li>Amélioration du reporting et de la productivité.</li>
-            </ul>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Solutions technologiques</h3>
-            <p>Conception et adaptation d’outils de gestion répondant
-            aux besoins des organisations.</p>
-            <ul>
-                <li>Outils de gestion sous Microsoft Excel.</li>
-                <li>Automatisation des tâches répétitives.</li>
-                <li>Tableaux de bord et reporting.</li>
-                <li>Suivi des stocks, ventes, dépenses et clients.</li>
-                <li>Accompagnement numérique.</li>
-            </ul>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Formation professionnelle</h3>
-            <p>Développement des compétences et accompagnement des équipes.</p>
-            <ul>
-                <li>Formation aux outils bureautiques et numériques.</li>
-                <li>Gestion administrative et suivi opérationnel.</li>
-                <li>Reporting et utilisation des procédures.</li>
-                <li>Accompagnement au changement.</li>
-            </ul>
-        </div>
-    </div>
+ <div class="section-heading">
+  <p class="subtitle">NOTRE SAVOIR-FAIRE</p>
+  <h2>Nos domaines d’intervention</h2>
+ </div>
+ <div class="expertise-grid">
+  <div class="expertise-card">
+   <h3>BPO & Data Management</h3>
+   <p>Externalisation de certaines opérations de collecte, traitement, structuration et contrôle des données.</p>
+   <ul>
+    <li>Collecte et centralisation des documents.</li><li>Saisie et mise à jour des bases de données.</li><li>Contrôle de cohérence et conformité documentaire.</li><li>Rapprochement des ventes, stocks et opérations.</li><li>Archivage numérique et traçabilité.</li><li>Rapports périodiques et tableaux de bord.</li>
+   </ul>
+  </div>
+  <div class="expertise-card">
+   <h3>Conseil & Organisation</h3>
+   <p>Diagnostic et amélioration des processus administratifs, commerciaux et opérationnels.</p>
+   <ul>
+    <li>Diagnostic des processus.</li><li>Cartographie des flux d’informations.</li><li>Formalisation des procédures.</li><li>Outils de suivi et mécanismes de contrôle.</li><li>Amélioration du reporting et de la productivité.</li>
+   </ul>
+  </div>
+  <div class="expertise-card">
+   <h3>Solutions technologiques</h3>
+   <p>Conception et adaptation d’outils de gestion répondant aux besoins des organisations.</p>
+   <ul>
+    <li>Outils de gestion sous Microsoft Excel.</li><li>Automatisation des tâches répétitives.</li><li>Tableaux de bord et reporting.</li><li>Suivi des stocks, ventes, dépenses et clients.</li><li>Accompagnement numérique.</li>
+   </ul>
+  </div>
+  <div class="expertise-card">
+   <h3>Formation professionnelle</h3>
+   <p>Développement des compétences et accompagnement des équipes.</p>
+   <ul>
+    <li>Formation aux outils bureautiques et numériques.</li><li>Gestion administrative et suivi opérationnel.</li><li>Reporting et utilisation des procédures.</li><li>Accompagnement au changement.</li>
+   </ul>
+  </div>
+ </div>
 </section>
 
 <section class="expertises">
-    <div class="section-heading">
-        <h2>Nos secteurs d’intervention</h2>
-    </div>
-    <div class="expertise-grid">
-        <div class="expertise-card">
-            <h3>Commerce et distribution</h3>
-            <p>Entreprises commerciales, stockage et distribution.</p>
-        </div>
-        <div class="expertise-card">
-            <h3>PME</h3>
-            <p>Petites et moyennes entreprises.</p>
-        </div>
-        <div class="expertise-card">
-            <h3>Microfinance</h3>
-            <p>Institutions de microfinance et services financiers,
-            dans le cadre des missions autorisées.</p>
-        </div>
-        <div class="expertise-card">
-            <h3>Éducation et services</h3>
-            <p>Établissements scolaires, organismes de formation
-            et entreprises de services.</p>
-        </div>
-    </div>
+ <div class="section-heading"><p class="subtitle">NOS MARCHÉS</p><h2>Nos secteurs d’intervention</h2></div>
+ <div class="expertise-grid">
+  <div class="expertise-card"><h3>Commerce & distribution</h3><p>Entreprises commerciales, stockage et distribution.</p></div>
+  <div class="expertise-card"><h3>PME</h3><p>Petites et moyennes entreprises.</p></div>
+  <div class="expertise-card"><h3>Microfinance</h3><p>Institutions de microfinance et services financiers, dans le cadre des missions autorisées.</p></div>
+  <div class="expertise-card"><h3>Éducation & services</h3><p>Établissements scolaires, organismes de formation et entreprises de services.</p></div>
+ </div>
 </section>
 
 <section class="expertises">
-    <div class="section-heading">
-        <h2>Notre mode d’intervention</h2>
-        <p>Une démarche structurée en cinq étapes.</p>
-    </div>
-    <div class="expertise-grid">
-        <div class="expertise-card"><h3>01. Comprendre</h3><p>Échange avec les responsables et diagnostic des pratiques.</p></div>
-        <div class="expertise-card"><h3>02. Définir</h3><p>Délimitation du périmètre, des responsabilités et des livrables.</p></div>
-        <div class="expertise-card"><h3>03. Mettre en place</h3><p>Organisation des données, outils, procédures et accès.</p></div>
-        <div class="expertise-card"><h3>04. Exécuter et contrôler</h3><p>Réalisation des prestations et suivi des anomalies.</p></div>
-        <div class="expertise-card"><h3>05. Rendre compte</h3><p>Transmission de rapports, tableaux de bord et recommandations.</p></div>
-    </div>
+ <div class="section-heading"><p class="subtitle">NOTRE MÉTHODE</p><h2>De l’analyse aux résultats</h2><p>Une démarche structurée en cinq étapes.</p></div>
+ <div class="expertise-grid">
+  <div class="expertise-card"><h3>01. Comprendre</h3><p>Échange avec les responsables et diagnostic des pratiques.</p></div>
+  <div class="expertise-card"><h3>02. Définir</h3><p>Délimitation du périmètre, des responsabilités et des livrables.</p></div>
+  <div class="expertise-card"><h3>03. Mettre en place</h3><p>Organisation des données, outils, procédures et accès.</p></div>
+  <div class="expertise-card"><h3>04. Exécuter & contrôler</h3><p>Réalisation des prestations et suivi des anomalies.</p></div>
+  <div class="expertise-card"><h3>05. Rendre compte</h3><p>Transmission de rapports, tableaux de bord et recommandations.</p></div>
+ </div>
 </section>
 
 <section class="contact-section">
-    <h2>Confidentialité et maîtrise des informations</h2>
-    <p>
-        Les modalités d’accès aux données, de confidentialité, de conservation,
-        de partage et de restitution sont définies avec chaque client.
-        MARCOM intervient dans le cadre d’un mandat défini.
-    </p>
+ <p class="subtitle">CONFIANCE & RESPONSABILITÉ</p>
+ <h2>Confidentialité et maîtrise des informations</h2>
+ <p>Les modalités d’accès aux données, de confidentialité, de conservation, de partage et de restitution sont définies avec chaque client. MARCOM intervient dans le cadre d’un mandat défini.</p>
 </section>
 
 <section class="expertises">
-    <div class="section-heading">
-        <h2>Informations juridiques</h2>
-    </div>
-    <div class="expertise-card">
-        <p><strong>Dénomination :</strong> MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.</p>
-        <p><strong>Forme juridique :</strong> SARL pluripersonnelle</p>
-        <p><strong>RCCM :</strong> CD/KNG/RCCM/25-B-03851</p>
-        <p><strong>Identification nationale :</strong> 01-J6100-N87577G</p>
-        <p><strong>NIF :</strong> A2557333X</p>
-        <p><strong>Date de création :</strong> 27 novembre 2025</p>
-        <p><strong>Siège social :</strong> 64 B, Avenue YOLO, Quartier Diangenda,
-        Commune de Ngiri-Ngiri, Kinshasa, RDC.</p>
-    </div>
+ <div class="section-heading"><p class="subtitle">IDENTITÉ DE L'ENTREPRISE</p><h2>Informations juridiques</h2></div>
+ <div class="expertise-card">
+  <p><strong>Dénomination :</strong> MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.</p>
+  <p><strong>Forme juridique :</strong> SARL pluripersonnelle</p>
+  <p><strong>RCCM :</strong> CD/KNG/RCCM/25-B-03851</p>
+  <p><strong>Identification nationale :</strong> 01-J6100-N87577G</p>
+  <p><strong>NIF :</strong> A2557333X</p>
+  <p><strong>Date de création :</strong> 27 novembre 2025</p>
+  <p><strong>Siège social :</strong> 64 B, Avenue YOLO, Quartier Diangenda, Commune de Ngiri-Ngiri, Kinshasa, RDC.</p>
+ </div>
 </section>
 
 <section class="contact-section" id="contact">
-    <h2>Entrons en contact</h2>
-    <p>Vous souhaitez structurer vos données ou externaliser une partie de vos opérations ? Échangeons sur vos besoins.</p>
-    <div class="hero-buttons">
-        <a class="btn-primary" href="https://wa.me/243812819227" target="_blank" rel="noopener noreferrer">WhatsApp : 081 281 9227</a>
-        <a class="btn-secondary" href="mailto:contact@marcom-technologie.com">contact@marcom-technologie.com</a>
-    </div>
+ <p class="subtitle">TRAVAILLONS ENSEMBLE</p>
+ <h2>Votre organisation mérite une meilleure maîtrise de ses opérations.</h2>
+ <p>Vous souhaitez structurer vos données ou externaliser une partie de vos opérations ? Échangeons sur vos besoins.</p>
+ <div class="hero-buttons">
+  <a class="btn-primary" href="https://wa.me/243812819227" target="_blank" rel="noopener noreferrer">WhatsApp : 081 281 9227</a>
+  <a class="btn-secondary" href="mailto:contact@marcom-technologie.com">contact@marcom-technologie.com</a>
+ </div>
 </section>
 
 {% endblock %}
