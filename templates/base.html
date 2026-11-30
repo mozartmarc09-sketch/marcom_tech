@@ -1,0 +1,63 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MARCOM TECHNOLOGIE ET CONSULTING SARL - Conseil, formation, ingénierie technique et solutions technologiques à Kinshasa, RDC.">
+
+    <title>{% block title %}MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="header-container">
+
+        <a href="/" class="brand">
+            <img src="{% static 'images/logo.jpg' %}"
+                 alt="Logo officiel MARCOM"
+                 class="brand-logo">
+
+            <span class="brand-name">
+                MARCOM<span class="brand-dot">.</span>
+                <small>TECHNOLOGIE & CONSULTING</small>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="/">Accueil</a>
+            <a href="/#expertises">Nos expertises</a>
+            <a href="/dirigeants/">Nos dirigeants</a>
+            <a href="/#contact" class="nav-contact">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="main-footer">
+    <div class="footer-container">
+
+        <h3>MARCOM TECHNOLOGIE ET CONSULTING S.A.R.L.</h3>
+
+        <p>Conseil | Formation | Ingénierie technique | Technologies | Communication</p>
+
+        <p>64 B Avenue YOLO, Quartier Diangenda, Commune de Ngiri-Ngiri, Kinshasa, RDC</p>
+
+        <p>RCCM : CD/KNG/RCCM/25-B-03851</p>
+
+        <p>© 2026 MARCOM. Tous droits réservés.</p>
+
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Nos dirigeants | MARCOM{% endblock %}
+
+{% block content %}
+
+<section class="leaders-section">
+    <div class="leaders-container">
+
+        <div class="section-heading">
+            <span class="section-subtitle">NOTRE ÉQUIPE DE DIRECTION</span>
+            <h1>Nos dirigeants</h1>
+            <p>
+                Une équipe engagée au service de l'innovation,
+                de l'excellence et du développement.
+            </p>
+        </div>
+
+        <div class="leaders-grid">
+
+            <div class="leader-card">
+                <div class="leader-photo">
+                    <img src="{% static 'images/marc.jpg' %}" alt="Marc Omalosombe">
+                </div>
+                <div class="leader-info">
+                    <h3>MARC OMALOSOMBE</h3>
+                    <p>Chief Executive Officer (CEO)</p>
+                </div>
+            </div>
+
+            <div class="leader-card">
+                <div class="leader-photo">
+                    <img src="{% static 'images/olivier.jpg' %}" alt="Olivier Nsum pi">
+                </div>
+                <div class="leader-info">
+                    <h3>OLIVIER SUMPI</h3>
+                    <p>Head of Technologies</p>
+                </div>
+            </div>
+
+            <div class="leader-card">
+                <div class="leader-photo">
+                    <img src="{% static 'images/roger.jpg' %}" alt="Roger Mpia Ngen">
+                </div>
+                <div class="leader-info">
+                    <h3>ROGER MPIA NGEN</h3>
+                    <p>Head of Marketing</p>
+                </div>
+            </div>
+
+            <div class="leader-card">
+                <div class="leader-photo">
+                    <img src="{% static 'images/esther.jpg' %}" alt="Esther Mputu">
+                </div>
+                <div class="leader-info">
+                    <h3>ESTHER MPUTU</h3>
+                    <p>Customer Relationship Manager</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
